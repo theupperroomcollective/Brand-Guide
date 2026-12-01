@@ -76,21 +76,27 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 let mastheadFrame = null;
 function updateMastheadSurface() {
   mastheadFrame = null;
-  const darkSurfaces = mastheadSurfaces.filter((element) => {
+  const darkSurfaces = mastheadSurfaces.flatMap((element) => {
     const color = element.dataset.paletteColor ?? element.dataset.mastheadSurface;
-    return color === 'wine' || color === 'charcoal';
-  }).map((element) => element.getBoundingClientRect());
+    if (color !== 'wine' && color !== 'charcoal') return [];
+    return [{ color, bounds: element.getBoundingClientRect() }];
+  });
 
-  const controlsOnDark = mastheadControls.filter((control) => {
+  const controlSurfaces = mastheadControls.map((control) => {
     const { left, top, width, height } = control.getBoundingClientRect();
+    if (width === 0 || height === 0) return [control, null];
+
     const x = left + width / 2;
     const y = top + height / 2;
-    return width > 0 && height > 0 && darkSurfaces.some((surface) =>
-      x >= surface.left && x < surface.right && y >= surface.top && y < surface.bottom
+    const surface = darkSurfaces.find(({ bounds }) =>
+      x >= bounds.left && x < bounds.right && y >= bounds.top && y < bounds.bottom
     );
+    return [control, surface?.color];
   });
-  for (const control of mastheadControls) {
-    control.toggleAttribute('data-dark-surface', controlsOnDark.includes(control));
+  for (const [control, color] of controlSurfaces) {
+    if (color) {
+      if (control.dataset.darkSurface !== color) control.dataset.darkSurface = color;
+    } else control.removeAttribute('data-dark-surface');
   }
 }
 

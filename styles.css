@@ -118,12 +118,30 @@ h1:focus, main:focus { outline: none; }
 
 .masthead {
   --masthead-accent: #77531f;
+  --masthead-tint: var(--paper-light);
+  --masthead-divider: color-mix(in srgb, var(--wine) 16%, transparent);
   position: sticky;
   top: 0;
   z-index: 6;
   min-height: var(--masthead-height);
   color: var(--wine);
-  background: transparent;
+  background-color: color-mix(in srgb, var(--masthead-tint) 16%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.masthead:has(.wordmark[data-dark-surface]) {
+  --masthead-divider: color-mix(in srgb, var(--paper) 23%, transparent);
+}
+.masthead:has(.wordmark[data-dark-surface="wine"]) { --masthead-tint: var(--wine); }
+.masthead:has(.wordmark[data-dark-surface="charcoal"]) { --masthead-tint: var(--ink); }
+.masthead::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 1px;
+  background: var(--masthead-divider);
+  pointer-events: none;
+  content: "";
 }
 .masthead [data-dark-surface] {
   --masthead-accent: var(--gold);
