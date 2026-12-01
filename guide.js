@@ -58,6 +58,7 @@ const sectionLinks = [...document.querySelectorAll('.masthead-nav a')];
 const navGroups = [...document.querySelectorAll('[data-nav-group]')];
 const hero = document.querySelector('#overview-hero');
 const masthead = document.querySelector('.masthead');
+const mastheadControls = [...masthead.querySelectorAll('.wordmark, .masthead-nav a, .contents-toggle')];
 const mastheadSurfaces = [...document.querySelectorAll('[data-masthead-surface]')];
 const colorStage = document.querySelector('#color-stage');
 const pillars = [...document.querySelectorAll('.pillar-details details')];
@@ -75,14 +76,22 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 let mastheadFrame = null;
 function updateMastheadSurface() {
   mastheadFrame = null;
-  const { top, height } = masthead.getBoundingClientRect();
-  const readingLine = top + height / 2;
-  const surface = mastheadSurfaces.find((element) => {
-    const bounds = element.getBoundingClientRect();
-    return bounds.top <= readingLine && bounds.bottom > readingLine;
+  const darkSurfaces = mastheadSurfaces.filter((element) => {
+    const color = element.dataset.paletteColor ?? element.dataset.mastheadSurface;
+    return color === 'wine' || color === 'charcoal';
+  }).map((element) => element.getBoundingClientRect());
+
+  const controlsOnDark = mastheadControls.filter((control) => {
+    const { left, top, width, height } = control.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    return width > 0 && height > 0 && darkSurfaces.some((surface) =>
+      x >= surface.left && x < surface.right && y >= surface.top && y < surface.bottom
+    );
   });
-  const theme = surface?.dataset.paletteColor ?? surface?.dataset.mastheadSurface ?? 'ivory';
-  if (masthead.dataset.surface !== theme) masthead.dataset.surface = theme;
+  for (const control of mastheadControls) {
+    control.toggleAttribute('data-dark-surface', controlsOnDark.includes(control));
+  }
 }
 
 function scheduleMastheadUpdate() {
