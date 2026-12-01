@@ -9,17 +9,18 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/cormorant-light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/inter-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=23">
-  <script src="guide.js?v=11" defer></script>
+  <link rel="stylesheet" href="styles.css?v=24">
+  <script src="guide.js?v=12" defer></script>
   <script src="palette.js?v=11" defer></script>
   <script src="catalog.js" defer></script>
 </head>
 <body class="cover-view">
   <a class="skip-link" href="#guide-content">Skip to guide content</a>
-  <header class="masthead">
+  <header class="masthead" data-surface="wine">
     <div class="masthead-inner">
       <a class="wordmark" href="#overview" aria-label="The Upper Room Collective, guide overview">
-        <img src="assets/upper-room-logo-cream.svg" alt="" width="2632" height="817">
+        <img class="wordmark-light" src="assets/upper-room-logo-cream.svg" alt="" width="2632" height="817">
+        <img class="wordmark-dark" src="assets/upper-room-logo-burgundy.svg" alt="" width="2632" height="817">
       </a>
       <nav class="masthead-nav" aria-label="Brand guide sections">
         <a href="#visual-identity">Visual Identity</a>
@@ -33,7 +34,7 @@
   </header>
 
   <main id="guide-content" tabindex="-1">
-    <section class="hero" id="overview-hero" aria-labelledby="hero-title">
+    <section class="hero" id="overview-hero" data-masthead-surface="wine" aria-labelledby="hero-title">
       <img class="hero-photo" src="assets/burgundy-architecture-cover.webp?v=2" alt="" fetchpriority="high">
       <div class="hero-inner">
         <span class="hero-wordmark" role="img" aria-label="The Upper Room Collective"></span>
@@ -121,7 +122,7 @@
           <section class="chapter-block chapter-first">
             <h2 id="positioning" tabindex="-1">Purpose &amp; positioning</h2>
             <p class="section-description">A faith-driven founder accelerator ecosystem for the world’s next unicorn founders.</p>
-            <div class="foundation-mandate">
+            <div class="foundation-mandate" data-masthead-surface="wine">
               <p class="kicker">The Kingdom mandate</p>
               <h3>Serve People.<br>Solve Problems.<br>Scale Impact.</h3>
               <p>For the glory of God. For the good of nations and generations.</p>
@@ -253,7 +254,7 @@
             <p class="section-description">Select a color to see its textures and specifications.</p>
             <div class="palette-bands" id="palette-bands"></div>
 
-            <section class="color-stage" id="color-stage" aria-label="Color and texture explorer" data-palette-color="wine">
+            <section class="color-stage" id="color-stage" aria-label="Color and texture explorer" data-masthead-surface="wine" data-palette-color="wine">
               <img class="color-stage-photo" id="color-stage-photo" src="assets/palette-wine.webp" alt="" loading="lazy" decoding="async">
               <div class="color-stage-tools">
                 <div class="color-stage-picker" id="color-stage-picker" role="group" aria-label="Change texture color"></div>
@@ -328,6 +329,7 @@
             <h2 id="graphic-devices" tabindex="-1">Graphic devices &amp; layout</h2>
             <p class="section-description">Set wine rings, organic brushstrokes, and subtle paper grain against generous areas of open parchment. Keep textures clear of logos and small type.</p>
             <p class="section-description">Keep cards, boxes, panels, and sections square. Set eyebrows in plain type with open space around them. Avoid decorative lines along panel edges or beside or above eyebrows.</p>
+            <p class="section-description">Let the sticky navbar respond to the section beneath it. Use a Cream wordmark and links over a translucent Wine bar on Ivory sections. Use a Burgundy wordmark and links over an Ivory-tinted bar on Wine and Charcoal sections.</p>
             <p class="section-description">Mark active pages and open pillars with bold text. Underline labels on hover and show keyboard focus with an underline. Reserve pills for text-only calls to action. Give utility buttons either a plain text label or a bare icon. Use a bare three-line hamburger for the mobile menu.</p>
           </section>
           <section class="chapter-block" aria-labelledby="ui-catalog">
@@ -478,7 +480,8 @@
               <section aria-labelledby="ai-ui">
                 <h3 id="ai-ui">Website layout and components</h3>
                 <p>Leave generous open space and keep the reading order clear. Set the corner radius to 0 px on cards, boxes, panels, and sections. Set eyebrows in plain type. Avoid decorative rules on the sides or tops of panels and next to or above eyebrows. Use Charcoal with Ivory type for pillar cards. Reveal details in place and bold the open pillar’s title and number.</p>
-                <p>Use bold type for active pages and Antique Gold for the active label in the top bar. Underline navigation and text actions on hover. Show keyboard focus with an underline. Use a small color change on bare icons. Keep hover, focus, and active states free of background boxes and border frames throughout the interface.</p>
+                <p>Use a translucent sticky navbar that switches with the surface it overlaps. Over Ivory sections, use a Wine overlay with the Cream wordmark and links. Over Wine and Charcoal sections, use an Ivory-tinted overlay with the Burgundy wordmark and links. Keep the wordmark, links, and hamburger legible against the overlay.</p>
+                <p>Use bold type for active pages. Use Antique Gold for the active label on dark navigation and a deeper gold on light navigation. Underline navigation and text actions on hover. Show keyboard focus with an underline. Use a small color change on bare icons. Keep hover, focus, and active states free of background boxes and border frames throughout the interface.</p>
                 <p>Reserve pill shapes for text-only calls to action. Use a Wine fill for a primary CTA and a Wine outline for a secondary CTA. Use plain text or a bare icon for utility buttons. Use three plain lines for the mobile menu and give the control an accessible name. Keep icons and visible text separate on every button, CTA, and pill. Give the mobile menu and calls to action a minimum 44 px target.</p>
               </section>
               <section aria-labelledby="ai-voice">
@@ -534,7 +537,7 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-masthead-surface="wine">
     <div class="footer-inner">
       <p class="kicker footer-pillars">FIVE PILLARS. ONE KINGDOM MANDATE.</p>
       <p class="footer-scripture">LET YOUR LIGHT SO SHINE. <span>(Matthew 5:16)</span></p>

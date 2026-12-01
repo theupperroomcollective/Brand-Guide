@@ -58,6 +58,8 @@ const sectionLinks = [...document.querySelectorAll('.masthead-nav a')];
 const navGroups = [...document.querySelectorAll('[data-nav-group]')];
 const hero = document.querySelector('#overview-hero');
 const masthead = document.querySelector('.masthead');
+const mastheadSurfaces = [...document.querySelectorAll('[data-masthead-surface]')];
+const colorStage = document.querySelector('#color-stage');
 const pillars = [...document.querySelectorAll('.pillar-details details')];
 const contents = document.querySelector('#contents-dialog');
 const contentsToggle = document.querySelector('#contents-toggle');
@@ -70,16 +72,32 @@ const overviewPillarCopy = document.querySelector('#overview-pillar-copy');
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-let coverObserver;
-function observeCover() {
-  coverObserver?.disconnect();
-  coverObserver = new IntersectionObserver(([entry]) => {
-    document.body.classList.toggle('cover-scrolled', !entry.isIntersecting);
-  }, { rootMargin: `-${masthead.offsetHeight}px 0px 0px` });
-  coverObserver.observe(hero);
+let mastheadFrame = null;
+function updateMastheadSurface() {
+  mastheadFrame = null;
+  const { top, height } = masthead.getBoundingClientRect();
+  const readingLine = top + height / 2;
+  const surface = mastheadSurfaces.find((element) => {
+    const bounds = element.getBoundingClientRect();
+    return bounds.top <= readingLine && bounds.bottom > readingLine;
+  });
+  const theme = surface?.dataset.paletteColor ?? surface?.dataset.mastheadSurface ?? 'ivory';
+  if (masthead.dataset.surface !== theme) masthead.dataset.surface = theme;
 }
-observeCover();
-compactHeader.addEventListener('change', observeCover);
+
+function scheduleMastheadUpdate() {
+  if (mastheadFrame === null) mastheadFrame = requestAnimationFrame(updateMastheadSurface);
+}
+
+window.addEventListener('scroll', scheduleMastheadUpdate, { passive: true });
+window.addEventListener('resize', scheduleMastheadUpdate);
+const mastheadLayout = new ResizeObserver(scheduleMastheadUpdate);
+mastheadLayout.observe(masthead);
+mastheadLayout.observe(document.querySelector('#guide-content'));
+new MutationObserver(scheduleMastheadUpdate).observe(colorStage, {
+  attributes: true,
+  attributeFilter: ['data-palette-color']
+});
 
 function updateLinks(links, active) {
   for (const link of links) {
@@ -102,6 +120,7 @@ function showChapter(moveFocus) {
   hero.hidden = current !== 'overview';
   document.body.classList.toggle('cover-view', !hero.hidden);
   for (const entry of pages) entry.hidden = entry !== page;
+  scheduleMastheadUpdate();
   updateLinks(chapterLinks, heading?.id ?? current);
   updateLinks(sectionLinks, chapter.group);
   for (const group of navGroups) {

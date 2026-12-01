@@ -117,13 +117,27 @@ h1:focus, main:focus { outline: none; }
 }
 
 .masthead {
+  --masthead-tint: var(--wine);
+  --masthead-accent: var(--gold);
   position: sticky;
   top: 0;
   z-index: 6;
   min-height: var(--masthead-height);
   color: var(--paper);
-  background: var(--ink);
+  background: var(--masthead-tint);
+  background: color-mix(in srgb, var(--masthead-tint) 93%, transparent);
   backdrop-filter: blur(12px);
+}
+.masthead:is([data-surface="wine"], [data-surface="charcoal"]) {
+  --masthead-tint: var(--paper-light);
+  --masthead-accent: #77531f;
+  color: var(--wine);
+}
+.masthead[data-surface="wine"] {
+  --masthead-tint: color-mix(in srgb, var(--paper-light) 96%, var(--wine));
+}
+.masthead[data-surface="charcoal"] {
+  --masthead-tint: color-mix(in srgb, var(--paper-light) 96%, var(--ink));
 }
 .masthead-inner {
   max-width: var(--frame);
@@ -142,6 +156,9 @@ h1:focus, main:focus { outline: none; }
   align-items: center;
 }
 .wordmark img { width: 100%; height: auto; }
+.wordmark .wordmark-dark { display: none; }
+.masthead:is([data-surface="wine"], [data-surface="charcoal"]) .wordmark-light { display: none; }
+.masthead:is([data-surface="wine"], [data-surface="charcoal"]) .wordmark-dark { display: block; }
 .masthead-nav {
   display: grid;
   grid-template-columns: repeat(3, minmax(8.5rem, 1fr));
@@ -159,8 +176,7 @@ h1:focus, main:focus { outline: none; }
   border-radius: var(--surface-radius);
   white-space: nowrap;
 }
-.masthead-nav a:hover { color: white; }
-.masthead-nav a[aria-current="page"] { color: var(--gold); font-weight: 700; }
+.masthead-nav a[aria-current="page"] { color: var(--masthead-accent); font-weight: 700; }
 .contents-toggle {
   display: none;
   align-items: center;
@@ -172,7 +188,7 @@ h1:focus, main:focus { outline: none; }
   background: transparent;
   color: inherit;
 }
-.contents-toggle:hover { color: var(--gold); }
+.contents-toggle:hover { color: var(--masthead-accent); }
 .contents-icon {
   width: 1.35rem;
   height: 1px;
@@ -191,7 +207,6 @@ h1:focus, main:focus { outline: none; }
   content: "";
 }
 .cover-view .masthead { margin-bottom: calc(-1 * var(--masthead-height)); }
-.cover-view:not(.cover-scrolled) .masthead { background: rgb(58 7 19 / 76%); }
 
 .hero {
   position: relative;
